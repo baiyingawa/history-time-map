@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>世界历史时间地图</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script src="effects.js" defer></script>
+  <script src="atlas.js" data-root="data/" defer></script>
+</head>
+<body>
+  <p id="atlas-status" class="atlas-status" role="status">正在加载地图和专题资料…</p>
+  <noscript><p class="atlas-status">请启用 JavaScript 查看地图。</p></noscript>
+  <div class="atlas" id="atlas" hidden>
+    <header class="masthead">
+      <div class="brand">
+        <div class="atlas-mark" aria-hidden="true"><i></i></div>
+        <div><h1>世界历史时间地图</h1><p id="current-topic"></p></div>
+      </div>
+      <div class="search" id="search">
+        <label class="search-field" for="query"><i class="icon-search" aria-hidden="true"></i><input type="search" id="query" placeholder="搜索事件、地点或年份" autocomplete="off" aria-controls="results" aria-expanded="false" role="combobox" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd></label>
+        <div class="results" id="results" role="listbox" aria-label="搜索结果" hidden></div>
+      </div>
+      <div class="header-actions">
+        <button class="plain" id="settings-button" type="button" aria-haspopup="dialog" aria-controls="settings-dialog">设置</button>
+        <button class="plain sources-button" id="sources-button" type="button">资料来源</button>
+        <button class="outline fullscreen-button" id="fullscreen" type="button"><i class="icon-fullscreen" aria-hidden="true"></i><span>全屏</span></button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="map" aria-label="历史疆域地图">
+        <div class="map-field" id="map-field">
+          <canvas id="map-canvas" aria-label="疆域和事件地点" role="img"></canvas>
+          <canvas id="effects-canvas" aria-hidden="true"></canvas>
+          <div class="map-pins" id="map-pins"></div>
+        </div>
+
+        <section class="map-key" aria-label="当前地图图例">
+          <p class="map-kicker">疆域快照</p>
+          <h2 id="snapshot-years"></h2>
+          <ul class="legend" id="legend"></ul>
+        </section>
+
+        <div class="map-controls" aria-label="地图视图">
+          <div class="compass" aria-hidden="true"><span>北</span><i></i></div>
+          <div class="zoom-controls">
+            <button type="button" id="zoom-in" aria-label="放大地图" title="放大地图">+</button>
+            <button type="button" id="zoom-out" aria-label="缩小地图" title="缩小地图">−</button>
+            <button type="button" id="reset-map" aria-label="回到全图" title="回到全图"><i class="icon-target" aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <article class="reader" id="reader" aria-labelledby="reader-title" hidden>
+          <header class="reader-head">
+            <div><p id="reader-place"></p><h2 id="reader-title"></h2></div>
+            <button type="button" id="close-reader" class="icon-button" aria-label="关闭讲解">×</button>
+          </header>
+          <div class="reader-body" id="reader-body" tabindex="0" aria-label="事件讲解正文"></div>
+        </article>
+
+        <div class="change-status" id="change-status" role="status" hidden>
+          <div id="change-legend"></div>
+          <span id="change-phase"></span>
+        </div>
+
+        <footer class="map-footer">
+          <span><i class="legend-capital" aria-hidden="true"></i> 都城 <i class="legend-event" aria-hidden="true"></i> 事件地点</span>
+          <span class="map-method">疆域与地点为历史示意</span>
+        </footer>
+      </section>
+
+      <aside class="year-pane" aria-label="同年事件">
+        <header class="year-head">
+          <div class="year-nav">
+            <span class="year-era">公元</span>
+            <div class="step-controls"><button type="button" id="year-back" aria-label="上一年">‹</button><button type="button" id="year-forward" aria-label="下一年">›</button></div>
+          </div>
+          <h2><span id="year-number"></span><small>年</small></h2>
+          <p id="period-name"></p>
+        </header>
+
+        <div class="year-scroll">
+          <section aria-labelledby="year-events-title" class="year-section">
+            <div class="section-heading"><h3 id="year-events-title">本年事件</h3><span id="event-count"></span></div>
+            <div class="events" id="events"></div>
+          </section>
+
+          <section class="year-section milestones" aria-labelledby="milestones-title">
+            <div class="section-heading"><h3 id="milestones-title">关键节点</h3></div>
+            <div id="milestones"></div>
+          </section>
+        </div>
+
+        <div class="year-actions">
+          <button class="change-button" id="show-change" type="button" aria-describedby="change-hint"><i class="icon-change" aria-hidden="true"></i><span>显示变化</span></button>
+          <p id="change-hint"></p>
+        </div>
+      </aside>
+
+      <aside class="timeline" aria-labelledby="timeline-title">
+        <h2 id="timeline-title" class="timeline-title">世界时间轴</h2>
+        <div class="timeline-extent">
+          <div class="timeline-pending"><span id="timeline-before"></span><strong>待更新</strong></div>
+          <div class="timeline-available" id="timeline-available"><strong id="timeline-topic"></strong><span>已更新</span></div>
+          <div class="timeline-track" id="timeline-track">
+            <svg class="timeline-ruler" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path id="timeline-line-path" class="timeline-line"></path>
+              <path id="timeline-tick-path" class="timeline-ticks"></path>
+              <path id="timeline-major-path" class="timeline-majors"></path>
+            </svg>
+            <div class="timeline-labels" id="timeline-labels" aria-hidden="true"></div>
+            <input id="year-slider" aria-label="按住拖动查看年份" aria-describedby="timeline-available" type="range" step="1">
+            <span class="timeline-handle" id="timeline-handle" aria-hidden="true"></span>
+            <output class="timeline-current" id="timeline-current" for="year-slider"></output>
+            <div class="timeline-focus" id="timeline-focus" aria-hidden="true"><strong id="timeline-focus-year"></strong><span>年</span></div>
+          </div>
+          <div class="timeline-pending"><span id="timeline-after"></span><strong>待更新</strong></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <header><h2 id="settings-title">设置</h2><form method="dialog"><button class="icon-button" aria-label="关闭设置">×</button></form></header>
+    <label class="settings-option" for="strong-event-snap">
+      <span><strong id="strong-snap-title">强吸附有事件年份</strong><small id="strong-snap-description">拖动时间轴时始终吸附到最近有事件的年份。</small></span>
+      <input type="checkbox" role="switch" id="strong-event-snap" aria-labelledby="strong-snap-title" aria-describedby="strong-snap-description" checked>
+    </label>
+    <label class="settings-option" for="skip-empty-years">
+      <span><strong id="skip-empty-title">跳过无事件年份</strong><small id="skip-empty-description">开启后仅可选择已收录事件的年份。</small></span>
+      <input type="checkbox" role="switch" id="skip-empty-years" aria-labelledby="skip-empty-title" aria-describedby="skip-empty-description" autofocus>
+    </label>
+  </dialog>
+
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-title">
+    <header><h2 id="source-title">资料来源</h2><form method="dialog"><button class="icon-button" aria-label="关闭资料来源">×</button></form></header>
+    <div id="source-content"></div>
+  </dialog>
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

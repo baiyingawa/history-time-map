@@ -1,0 +1,265 @@
+{
+  "red-cliffs": [
+    {
+      "file": "images/red-cliffs.webp",
+      "title": "赤壁摩崖石刻",
+      "kind": "遗址现状",
+      "credit": "Jie 摄",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Chibi.jpg",
+      "edits": "已转为 WebP"
+    }
+  ],
+  "tong-pass": [
+    {
+      "file": "images/tong-pass.webp",
+      "title": "汉潼关城遗址标志碑",
+      "kind": "遗址现状",
+      "credit": "MNXANL 摄",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:202309_Ruins_of_Tongguan_City_(Han).jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "take-yi": [
+    {
+      "file": "images/liubei-wuhou.webp",
+      "title": "成都武侯祠刘备像",
+      "kind": "后世塑像",
+      "credit": "Morio 摄",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Liu_Bei_front_2016_Han_Zhao_Lie_Miao.jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "cao-take-hanzhong": [
+    {
+      "file": "images/cao-take-hanzhong.webp",
+      "title": "汉中石门栈道景区",
+      "kind": "地理参照照片",
+      "credit": "Nishino Asuka 摄",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:石门栈道04.jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "liu-take-hanzhong": [
+    {
+      "file": "images/dingjun-gazetteer.webp",
+      "title": "清代《定军山图》",
+      "kind": "古籍舆图",
+      "credit": "毕沅辑《关中胜迹图志》",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:SSID-12405596_%E9%97%9C%E4%B8%AD%E5%8B%9D%E8%B7%A1%E5%9C%96%E5%BF%97_91.pdf",
+      "edits": "取自 PDF 第 20 页，已裁边并转为 WebP"
+    }
+  ],
+  "jingzhou-taken": [
+    {
+      "file": "images/jingzhou-taken.webp",
+      "title": "荆州古城东门现状",
+      "kind": "地理参照照片",
+      "credit": "Popolon 摄",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Jingzhou_dongmen.jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "wei-founded": [
+    {
+      "file": "images/wei-founded.webp",
+      "title": "《历代帝王图》曹丕像",
+      "kind": "后世画像",
+      "credit": "传阎立本绘 · 波士顿美术馆藏",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:Cao_Pi_Tang.jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "shu-founded": [
+    {
+      "file": "images/shu-founded.webp",
+      "title": "《历代帝王图》刘备像",
+      "kind": "后世画像",
+      "credit": "传阎立本绘 · 波士顿美术馆藏",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:Liu_Bei_Tang.jpg",
+      "edits": "已缩放并转为 WebP"
+    },
+    {
+      "file": "images/Commons-Shu-Maid-with-Food.jpg",
+      "title": "蜀汉持食陶女俑",
+      "kind": "同时代文物",
+      "credit": "四川博物院展出 · Daderot 摄",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Maid_with_food,_China,_unearthed_at_Tujing,_Zhongxian,_Chongqing_City,_Shu_Kingdom,_Three_Kingdoms,_221-263_AD,_ceramic_-_Sichuan_Provincial_Museum_-_Chengdu,_China_-_DSC04772.jpg"
+    }
+  ],
+  "yiling": [
+    {
+      "file": "images/yiling.webp",
+      "title": "夷陵之战示意图",
+      "kind": "现代战事地图",
+      "credit": "SY 绘",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Yiling.png",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "wu-founded": [
+    {
+      "file": "images/wu-founded.webp",
+      "title": "《历代帝王图》孙权像",
+      "kind": "后世画像",
+      "credit": "传阎立本绘 · 波士顿美术馆藏",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:Sun_Quan_Tang.jpg",
+      "edits": "已缩放并转为 WebP"
+    },
+    {
+      "file": "images/Commons-Wu-Pottery-Courtyard.jpg",
+      "title": "东吴陶院落",
+      "kind": "同时代文物",
+      "credit": "中国国家博物馆藏 · Gary Lee Todd 摄",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Three_Kingdoms_Wu_Pottery_Courtyard_b.jpg"
+    }
+  ],
+  "wu-capital-move": [
+    {
+      "file": "images/wu-capital-move.webp",
+      "title": "《东吴建邺图》",
+      "kind": "后世历史地图",
+      "credit": "据明代陈沂《金陵古今图考》摹绘",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Eastern_Wu_Dynasty_map_of_Nanjing,by_Chen_Yi.jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "wuzhang": [
+    {
+      "file": "images/wuzhang.webp",
+      "title": "五丈原武侯祠",
+      "kind": "后世纪念建筑",
+      "credit": "Morio 摄",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Temple_of_Marquis_Wu_(Wuzhang_Plains)_main_building_and_pavilion_front_2016_September.jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "liaodong": [
+    {
+      "file": "images/liaodong.webp",
+      "title": "《历代圣贤半身像》司马懿像",
+      "kind": "后世画像",
+      "credit": "国立故宫博物院，台北",
+      "license": "CC BY 4.0",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/17849?dep=P",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "gaopingling": [
+    {
+      "file": "images/gaopingling.webp",
+      "title": "清人绘司马懿像",
+      "kind": "后世画像",
+      "credit": "作者不详",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:Sima_Yi_(Jin_Xuandi).jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "three-kingdoms-snapshot": [
+    {
+      "file": "images/three-kingdoms-snapshot.webp",
+      "title": "1903 年出版的三国示意图",
+      "kind": "后世历史地图",
+      "credit": "Francis Lister Hawks Pott",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:Map_of_China_During_the_Period_of_the_Three_Kingdoms.jpg",
+      "edits": "已缩放并转为 WebP"
+    },
+    {
+      "file": "images/Cleveland-1995.323.jpg",
+      "title": "三国盘龙镜",
+      "kind": "同时代文物",
+      "credit": "克利夫兰艺术博物馆 · 1995.323",
+      "license": "CC0 1.0",
+      "url": "https://www.clevelandart.org/art/1995.323"
+    }
+  ],
+  "shu-fall": [
+    {
+      "file": "images/shu-fall.webp",
+      "title": "《增像全图三国演义》邓艾像",
+      "kind": "清末小说插图",
+      "credit": "1906 年刊 · 作者不详",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:Deng_Ai_Qing_portrait.jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "zhonghui-revolt": [
+    {
+      "file": "images/zhonghui-revolt.webp",
+      "title": "《增像全图三国演义》钟会像",
+      "kind": "清末小说插图",
+      "credit": "1906 年刊 · 作者不详",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:Zhong_Hui_Qing_portrait.jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "wu-return-wuchang": [
+    {
+      "file": "images/wu-return-wuchang.webp",
+      "title": "鄂州吴王城遗址文保标志",
+      "kind": "遗址现状",
+      "credit": "Saigyouji-Noriko 摄 · 2024 年",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:20240721-吴王城遗址-文保标志01.jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "jin-founded": [
+    {
+      "file": "images/jin-founded.webp",
+      "title": "《历代帝王图》司马炎像",
+      "kind": "后世画像",
+      "credit": "传阎立本绘 · 波士顿美术馆藏",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:Jin_Wu_Di.jpg",
+      "edits": "已缩放并转为 WebP"
+    },
+    {
+      "file": "images/Met-44733.jpg",
+      "title": "西晋青瓷魂瓶",
+      "kind": "同时代文物",
+      "credit": "大都会艺术博物馆",
+      "license": "公有领域",
+      "url": "https://www.metmuseum.org/art/collection/search/44733"
+    }
+  ],
+  "wu-return-jianye": [
+    {
+      "file": "images/wu-return-jianye.webp",
+      "title": "《增像全图三国演义》孙皓像",
+      "kind": "清末小说插图",
+      "credit": "1906 年刊 · 作者不详",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:Sun_Hao_Qing_portrait.jpg",
+      "edits": "已缩放并转为 WebP"
+    }
+  ],
+  "wu-fall": [
+    {
+      "file": "images/wu-fall.webp",
+      "title": "孙皓献玺投降",
+      "kind": "明刊小说木刻插图",
+      "credit": "1610 年刊《重刻京本通俗演义按鉴三国志演义》卷二十 · 日本国立公文书馆藏",
+      "license": "公有领域",
+      "url": "https://commons.wikimedia.org/wiki/File:NAJDA-308-0258_重刻京本通俗演義按鑑三国志演義_巻17-20.pdf",
+      "edits": "取自 PDF 第 130 页，已裁取并转为 WebP"
+    }
+  ]
+}

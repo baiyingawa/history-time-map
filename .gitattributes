@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.zip binary
+*.geojson -text whitespace=cr-at-eol
+**/map/map-data.json -text whitespace=cr-at-eol
+LICENSE -text whitespace=cr-at-eol,-blank-at-eof

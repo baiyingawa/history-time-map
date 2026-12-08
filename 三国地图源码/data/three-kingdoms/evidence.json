@@ -1,0 +1,964 @@
+{
+  "purpose": "给 DeepSeek 的已核证史料输入。含事件事实、标签、年代与载明的定位精度。",
+  "mapNotes": [
+    "坐标顺序为经度、纬度。图钉是地图参照锚点，可用 precision 显示区域级近似。地点出处支持现代参照名或方位，未证实精确点址。",
+    "事件坐标与政权 GeoJSON 分开。考虑年际地图缺口并显示上游快照分期，禁用无证据的疆域补间。"
+  ],
+  "narrative_constraints": [
+    "只按本资料包列出的事实；不写具体动机、未经证实原话、虚构场景与精确坐标。",
+    "按地点层级区分战场、控制范围、首都、仪礼地。不把地图样本的插值视作证据。",
+    "保留教材266口径与古历说明。各条叙述的 sourceUrls 只能选择已有地址。"
+  ],
+  "events": [
+    {
+      "id": "red-cliffs",
+      "year": 208,
+      "title": "赤壁之战",
+      "category": "战役",
+      "location": {
+        "name": "赤壁—乌林河段",
+        "coordinates": [
+          113.63,
+          29.86
+        ],
+        "precision": "河段比定",
+        "sourceUrl": "https://www.hbda.gov.cn/info/535"
+      },
+      "places": [
+        "赤壁与乌林之间的长江河段（常见比定）"
+      ],
+      "date": "建安十三年冬；《武帝纪》编入十二月记事，《周瑜传》未记日",
+      "facts": [
+        "曹操南下荆州",
+        "孙权遣周瑜、程普助刘备抗曹",
+        "曹军初战败退至江北，黄盖率火船攻击，曹军北撤"
+      ],
+      "caution": "现代精确战地有多种说法；地图标近似河段。此时东汉尚存，曹魏、蜀汉、孙吴尚未先后称帝。",
+      "sources": [
+        [
+          "《三国志》卷01《武帝纪》",
+          "https://zh.wikisource.org/wiki/三國志/卷01",
+          "公至赤壁，與備戰，不利"
+        ],
+        [
+          "《三国志》卷54《周瑜传》",
+          "https://zh.wikisource.org/wiki/三國志/卷54#周瑜",
+          "公軍敗退，引次江北。瑜等在南岸"
+        ],
+        [
+          "湖北省档案馆《赤壁》",
+          "https://www.hbda.gov.cn/info/535"
+        ]
+      ]
+    },
+    {
+      "id": "tong-pass",
+      "year": 211,
+      "title": "潼关之战",
+      "category": "战役",
+      "location": {
+        "name": "潼关一带",
+        "coordinates": [
+          110.3,
+          34.6
+        ],
+        "precision": "关隘与河渡区域",
+        "sourceUrl": "https://www.tongguancity.com/"
+      },
+      "places": [
+        "潼关、黄河渡口、渭南（多节点）"
+      ],
+      "date": "建安十六年秋",
+      "facts": [
+        "马超、韩遂等屯潼关",
+        "曹操渡黄河、渡渭，后来击溃对方"
+      ],
+      "caution": null,
+      "sources": [
+        [
+          "《三国志》卷01《武帝纪》",
+          "https://zh.wikisource.org/wiki/三國志/卷01",
+          "超等屯潼關"
+        ]
+      ]
+    },
+    {
+      "id": "take-yi",
+      "year": 214,
+      "title": "刘备取得益州",
+      "category": "疆域变化",
+      "location": {
+        "name": "成都",
+        "coordinates": [
+          104.07,
+          30.66
+        ],
+        "precision": "古城区域近似",
+        "sourceUrl": "https://chgis.hudci.org/tgaz/placename/hvd_44394"
+      },
+      "places": [
+        "雒城、成都（城市级）"
+      ],
+      "date": "建安十九年夏",
+      "facts": [
+        "刘备攻破雒城，随后围成都",
+        "刘璋出降，刘备领益州牧"
+      ],
+      "caution": "当年尚未称帝。",
+      "sources": [
+        [
+          "《三国志》卷32《先主传》",
+          "https://zh.wikisource.org/wiki/三國志/卷32",
+          "進圍成都數十日，璋出降"
+        ]
+      ]
+    },
+    {
+      "id": "cao-take-hanzhong",
+      "year": 215,
+      "title": "曹操取得汉中",
+      "category": "疆域变化",
+      "location": {
+        "name": "南郑（汉中）",
+        "coordinates": [
+          107.02,
+          33.07
+        ],
+        "precision": "现代参照城市近似",
+        "sourceUrl": "https://github.com/DeanChensj/jiangshan-map/blob/e394f8d94c138d6447bb5ca2c965f0d4eaca7ed3/js/map_data.js"
+      },
+      "places": [
+        "阳平关（交战）",
+        "南郑（汉中郡治一带）"
+      ],
+      "date": "建安二十年古历七月攻阳平关，十一月张鲁降",
+      "facts": [
+        "曹操军进至阳平关，张鲁部将据关抵抗",
+        "阳平关守军败退，曹操进入南郑",
+        "张鲁先退巴中，同年于古历十一月归降"
+      ],
+      "caution": "标汉中城一带作地图锚点，进军、南郑入城与张鲁归降各有时间，也不共享史书证实的精确坐标。",
+      "sources": [
+        [
+          "《三国志》卷01《武帝纪》",
+          "https://zh.wikisource.org/wiki/三國志/卷01",
+          "秋七月，公至陽平……公軍入南鄭；十一月，魯自巴中將其餘衆降。"
+        ]
+      ]
+    },
+    {
+      "id": "liu-take-hanzhong",
+      "year": 219,
+      "title": "刘备取得汉中",
+      "category": "疆域变化",
+      "location": {
+        "name": "定军山一带",
+        "coordinates": [
+          106.66,
+          33.11
+        ],
+        "precision": "战区近似",
+        "sourceUrl": "https://sthjt.shaanxi.gov.cn/sy/gs/202406/P020241011605778301278.pdf#page=122"
+      },
+      "places": [
+        "定军山（交战）",
+        "汉中（政权控制变化）"
+      ],
+      "date": "建安二十四年春定军山交战，夏曹操撤回，秋刘备称汉中王",
+      "facts": [
+        "刘备自阳平南渡沔水，在定军山一带扎营",
+        "黄忠击败夏侯渊部",
+        "曹操夏季撤军，刘备取得汉中，秋获推为汉中王"
+      ],
+      "caution": "汉中王与221年称帝是两件事；同年荆州易手也应独立标注。",
+      "sources": [
+        [
+          "《三国志》卷32《先主传》",
+          "https://zh.wikisource.org/wiki/三國志/卷32",
+          "於定軍山勢作營……曹公果引軍還，先主遂有漢中。"
+        ]
+      ]
+    },
+    {
+      "id": "jingzhou-taken",
+      "year": 219,
+      "title": "孙权夺取荆州要地",
+      "category": "疆域变化",
+      "location": {
+        "name": "江陵",
+        "coordinates": [
+          112.24,
+          30.35
+        ],
+        "precision": "古城区域近似",
+        "sourceUrl": "https://chgis.hudci.org/tgaz/placename/hvd_43676"
+      },
+      "places": [
+        "公安、江陵、麦城、章乡/临沮（地点性质不同）"
+      ],
+      "date": "建安二十四年（公元219）；关羽遭俘及身亡记古历十二月，对应公元220年初",
+      "facts": [
+        "吕蒙袭公安，占江陵",
+        "关羽退保麦城，出逃后被马忠所获"
+      ],
+      "caution": "219 主节点为江陵或公安失守。章乡/临沮的现代具体定位留待史地考证。不要说孙权首次占有整个荆州。",
+      "sources": [
+        [
+          "《三国志》卷47《吴主传》",
+          "https://zh.wikisource.org/wiki/三國志/卷47#孫權",
+          "先遣呂蒙襲公安……蒙據江陵"
+        ],
+        [
+          "《三国志》卷36《关羽传》",
+          "https://zh.wikisource.org/wiki/三國志/卷36#關羽",
+          "斬羽及子平於臨沮"
+        ]
+      ],
+      "mapPlaces": [
+        {
+          "name": "江陵",
+          "coordinates": [
+            112.24,
+            30.35
+          ],
+          "role": "据城",
+          "precision": "古城区域"
+        },
+        {
+          "name": "公安",
+          "coordinates": [
+            112.22,
+            30.06
+          ],
+          "role": "袭取",
+          "precision": "古地名区域"
+        },
+        {
+          "name": "麦城",
+          "coordinates": [
+            111.92,
+            30.77
+          ],
+          "role": "退守",
+          "precision": "遗址一带"
+        }
+      ]
+    },
+    {
+      "id": "wei-founded",
+      "year": 220,
+      "title": "曹丕称帝建魏",
+      "category": "政权建立",
+      "location": {
+        "name": "繁阳（今临颍繁城）",
+        "coordinates": [
+          113.8,
+          33.87
+        ],
+        "precision": "乡镇范围近似",
+        "sourceUrl": "https://tgaz.fudan.edu.cn/tgaz/placename/hvd_83026"
+      },
+      "places": [
+        "繁阳（受禅地，约今河南临颍繁城一带）",
+        "洛阳（魏都）"
+      ],
+      "date": "延康元年冬十月（史书记月）",
+      "facts": [
+        "汉帝禅位于魏",
+        "曹丕在繁阳受禅称帝",
+        "东汉结束"
+      ],
+      "caution": "繁阳为仪式地点，勿当成曹魏都城。不同史书受禅日有异，首版用年份。",
+      "sources": [
+        [
+          "《资治通鉴》卷069",
+          "https://zh.wikisource.org/wiki/資治通鑑/卷069",
+          "為壇於繁陽……升壇受璽綬，即皇帝位"
+        ],
+        [
+          "河南政务服务网《繁城回族镇》",
+          "https://www.hnzwfw.gov.cn/411122101000/detail.html"
+        ]
+      ]
+    },
+    {
+      "id": "shu-founded",
+      "year": 221,
+      "title": "刘备称帝建立蜀汉",
+      "category": "政权建立",
+      "location": {
+        "name": "成都",
+        "coordinates": [
+          104.07,
+          30.66
+        ],
+        "precision": "古城区域近似",
+        "sourceUrl": "https://chgis.hudci.org/tgaz/placename/hvd_44394"
+      },
+      "places": [
+        "成都（武担之南为古籍表述，城市级近似）"
+      ],
+      "date": "章武元年夏四月，丙午",
+      "facts": [
+        "刘备在成都武担之南称帝",
+        "政权自称汉，后世称蜀汉"
+      ],
+      "caution": null,
+      "sources": [
+        [
+          "《三国志》卷32《先主传》",
+          "https://zh.wikisource.org/wiki/三國志/卷32",
+          "即皇帝位於成都武擔之南"
+        ],
+        [
+          "《资治通鉴》卷069",
+          "https://zh.wikisource.org/wiki/資治通鑑/卷069"
+        ]
+      ]
+    },
+    {
+      "id": "yiling",
+      "year": 222,
+      "title": "夷陵之战",
+      "category": "战役",
+      "location": {
+        "name": "猇亭一带",
+        "coordinates": [
+          111.43,
+          30.53
+        ],
+        "precision": "战区近似",
+        "sourceUrl": "https://whly.yichang.gov.cn/content-62483-961597-1.html"
+      },
+      "places": [
+        "秭归、猇亭、永安（进军、交战、退守）"
+      ],
+      "date": "章武二年，夏季决战",
+      "facts": [
+        "刘备由秭归向东进军，于夷道猇亭驻营",
+        "陆逊（传中称陆议）击败刘备",
+        "刘备经秭归退到鱼复，改名永安"
+      ],
+      "caution": "宜标战区或分列节点。永安是后撤方向。",
+      "sources": [
+        [
+          "《三国志》卷32《先主传》",
+          "https://zh.wikisource.org/wiki/三國志/卷32",
+          "陸議大破先主軍於猇亭"
+        ],
+        [
+          "《三国志》卷58《陆逊传》",
+          "https://zh.wikisource.org/wiki/三國志/卷58#陸遜"
+        ]
+      ],
+      "mapPlaces": [
+        {
+          "name": "秭归",
+          "coordinates": [
+            110.98,
+            30.84
+          ],
+          "role": "进军",
+          "precision": "古城区域近似"
+        },
+        {
+          "name": "猇亭",
+          "coordinates": [
+            111.43,
+            30.53
+          ],
+          "role": "交战",
+          "precision": "战区近似"
+        },
+        {
+          "name": "永安",
+          "coordinates": [
+            109.57,
+            31.04
+          ],
+          "role": "退守",
+          "precision": "古地名区域"
+        }
+      ]
+    },
+    {
+      "id": "wu-founded",
+      "year": 229,
+      "title": "孙权在武昌称帝",
+      "category": "政权建立",
+      "location": {
+        "name": "武昌（今鄂州）",
+        "coordinates": [
+          114.89,
+          30.39
+        ],
+        "precision": "古城区域近似",
+        "sourceUrl": "https://chgis.hudci.org/tgaz/placename/hvd_43425"
+      },
+      "places": [
+        "武昌（今湖北鄂州）"
+      ],
+      "date": "黄龙元年古历四月",
+      "facts": [
+        "孙权在武昌南郊称帝，国号吴",
+        "按三个皇帝均已即位的口径，魏、蜀、吴三足鼎立形成"
+      ],
+      "caution": "古武昌在今鄂州，同年九月迁都建业另列。",
+      "sources": [
+        [
+          "《三国志》卷47《吴主传》",
+          "https://zh.wikisource.org/wiki/三國志/卷47#孫權",
+          "丙申，南郊即皇帝位。"
+        ],
+        [
+          "中国国家博物馆《陶院落》",
+          "https://www.chnmuseum.cn/zp/zpml/kgfjp/202111/t20211109_252069.shtml"
+        ]
+      ]
+    },
+    {
+      "id": "wu-capital-move",
+      "year": 229,
+      "title": "孙吴迁都建业",
+      "category": "迁都",
+      "location": {
+        "name": "建业（今南京）",
+        "coordinates": [
+          118.8,
+          32.06
+        ],
+        "precision": "古城区域近似",
+        "sourceUrl": "https://github.com/DeanChensj/jiangshan-map/blob/e394f8d94c138d6447bb5ca2c965f0d4eaca7ed3/js/map_data.js"
+      },
+      "places": [
+        "武昌（迁出，今湖北鄂州）",
+        "建业（迁入，今江苏南京）"
+      ],
+      "date": "黄龙元年古历九月",
+      "facts": [
+        "孙权同年古历四月已在武昌南郊称帝",
+        "古历九月由武昌迁都建业",
+        "陆逊奉命辅佐太子孙登处理武昌留守事务"
+      ],
+      "caution": "迁都与称帝分成两个节点。南京城市级锚点和古都宫城地点分别记录。",
+      "sources": [
+        [
+          "《三国志》卷47《吴主传》",
+          "https://zh.wikisource.org/wiki/三國志/卷47#孫權",
+          "秋九月，權遷都建業……掌武昌留事。"
+        ]
+      ],
+      "mapPlaces": [
+        {
+          "name": "武昌",
+          "coordinates": [
+            114.89,
+            30.39
+          ],
+          "role": "迁出",
+          "precision": "古城区域"
+        },
+        {
+          "name": "建业",
+          "coordinates": [
+            118.8,
+            32.06
+          ],
+          "role": "迁入",
+          "precision": "古城区域"
+        }
+      ]
+    },
+    {
+      "id": "wuzhang",
+      "year": 234,
+      "title": "五丈原对峙",
+      "category": "战役",
+      "location": {
+        "name": "五丈原一带",
+        "coordinates": [
+          107.63,
+          34.33
+        ],
+        "precision": "对峙区域",
+        "sourceUrl": "https://github.com/DeanChensj/jiangshan-map/blob/e394f8d94c138d6447bb5ca2c965f0d4eaca7ed3/js/map_data.js"
+      },
+      "places": [
+        "渭河南侧五丈原一带（今陕西岐山）"
+      ],
+      "date": "建兴十二年春诸葛亮出兵，古历八月病卒",
+      "facts": [
+        "诸葛亮由斜谷出兵，屯五丈原，与司马懿在渭南对峙",
+        "诸葛亮在军中病逝，蜀军撤退"
+      ],
+      "caution": "《三国志》正文记军中病卒，裴注保留具体卒地异说；五丈原只标对峙范围。",
+      "sources": [
+        [
+          "《三国志》卷35《诸葛亮传》",
+          "https://zh.wikisource.org/wiki/三國志/卷35#諸葛亮",
+          "據武功五丈原，與司馬宣王對於渭南"
+        ],
+        [
+          "陕西省地方志办公室《岐山县志》",
+          "https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsxz/xbsxz/bjs_16199/201405/P020240923614803156924.pdf#page=25"
+        ]
+      ]
+    },
+    {
+      "id": "liaodong",
+      "year": 238,
+      "title": "曹魏平定辽东",
+      "category": "疆域变化",
+      "location": {
+        "name": "襄平（今辽阳）",
+        "coordinates": [
+          123.17,
+          41.27
+        ],
+        "precision": "古城区域近似",
+        "sourceUrl": "https://github.com/DeanChensj/jiangshan-map/blob/e394f8d94c138d6447bb5ca2c965f0d4eaca7ed3/js/map_data.js"
+      },
+      "places": [
+        "襄平（今辽宁辽阳一带）"
+      ],
+      "date": "景初二年古历六月魏军抵辽东，八月攻下襄平",
+      "facts": [
+        "司马懿率曹魏军攻公孙渊",
+        "攻围襄平，公孙渊兵败身亡",
+        "公孙氏在辽东的政权结束"
+      ],
+      "caution": "襄平锚为城市级近似；具体围城线路须另外查证。",
+      "sources": [
+        [
+          "《三国志》卷08《公孙渊传》",
+          "https://zh.wikisource.org/wiki/三國志/卷08#公孫淵",
+          "宣王令軍穿圍……即趨襄平。"
+        ],
+        [
+          "吉林省地方志编纂委员会《毌丘俭征讨辽东》",
+          "https://dfz.jl.gov.cn/zsjl/202401/t20240119_8865132.html"
+        ]
+      ]
+    },
+    {
+      "id": "gaopingling",
+      "year": 249,
+      "title": "高平陵之变",
+      "category": "政变",
+      "location": {
+        "name": "洛阳一带",
+        "coordinates": [
+          112.62,
+          34.72
+        ],
+        "precision": "古城与近郊区域",
+        "sourceUrl": "https://www.nopss.gov.cn/n1/2018/0704/c373410-30125781.html"
+      },
+      "places": [
+        "洛阳及洛水浮桥（区域）",
+        "高平陵（谒陵缘起）"
+      ],
+      "date": "嘉平元年古历正月",
+      "facts": [
+        "曹芳、曹爽赴高平陵",
+        "司马懿以太后令控制洛阳城门、武库和洛水浮桥",
+        "曹爽回城后被杀，司马氏掌握更大实际政权"
+      ],
+      "caution": "曹魏当年仍然存在。政变地点跨城内外，不钉在高平陵单个陵址。",
+      "sources": [
+        [
+          "《资治通鉴》卷075",
+          "https://zh.wikisource.org/wiki/資治通鑑/卷075",
+          "閉諸城門，勒兵據武庫，授兵出屯洛水浮橋"
+        ]
+      ]
+    },
+    {
+      "id": "three-kingdoms-snapshot",
+      "year": 262,
+      "title": "三国鼎立形势",
+      "category": "形势图",
+      "location": {
+        "name": "洛阳、成都、建业",
+        "coordinates": [
+          112.62,
+          34.72
+        ],
+        "precision": "地图锚点取洛阳故城一带",
+        "sourceUrl": "https://www.nopss.gov.cn/n1/2018/0704/c373410-30125781.html"
+      },
+      "places": [
+        "魏都洛阳",
+        "蜀都成都",
+        "吴都建业"
+      ],
+      "date": null,
+      "facts": [
+        "统编教材图示选定262年为三国鼎立形势的对照切片"
+      ],
+      "caution": "该节点为形势图，并非当年发生‘三国鼎立’这一单独事件。",
+      "sources": [
+        [
+          "统编《中外历史纲要（上）》第5课，第28页",
+          "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets/aadd94cd-2d05-4716-aa25-dab70c9fc7a4.pkg/pdf.pdf"
+        ],
+        [
+          "中研院CCTS 262年断面",
+          "https://gis.sinica.edu.tw/showwmts/index.php?l=ad0262&s=ccts"
+        ]
+      ],
+      "mapPlaces": [
+        {
+          "name": "洛阳",
+          "coordinates": [
+            112.62,
+            34.72
+          ],
+          "role": "魏都",
+          "precision": "故城区域"
+        },
+        {
+          "name": "成都",
+          "coordinates": [
+            104.07,
+            30.66
+          ],
+          "role": "蜀都",
+          "precision": "古城区域"
+        },
+        {
+          "name": "建业",
+          "coordinates": [
+            118.8,
+            32.06
+          ],
+          "role": "吴都",
+          "precision": "古城区域"
+        }
+      ]
+    },
+    {
+      "id": "shu-fall",
+      "year": 263,
+      "title": "魏灭蜀",
+      "category": "政权更迭",
+      "location": {
+        "name": "成都城北一带",
+        "coordinates": [
+          104.07,
+          30.69
+        ],
+        "precision": "受降区域近似",
+        "sourceUrl": "https://chgis.hudci.org/tgaz/placename/hvd_44394"
+      },
+      "places": [
+        "阴平道（邓艾军进军节点）",
+        "古绵竹（今德阳一带，具体战地仍有异说）",
+        "成都城北（受降近似）"
+      ],
+      "date": "景耀六年，改元炎兴，冬季受降",
+      "facts": [
+        "曹魏派邓艾、钟会、诸葛绪分路攻蜀",
+        "邓艾军经阴平，击败绵竹的诸葛瞻军",
+        "刘禅到成都城北魏军营门投降"
+      ],
+      "caution": "刘禅受降只标成都城北范围。古绵竹在今德阳一带，黄许、白马关等记述可核对，不用现代绵竹城区代指古战场。",
+      "sources": [
+        [
+          "《三国志》卷33《后主传》",
+          "https://zh.wikisource.org/wiki/三國志/卷33",
+          "鄧艾破衛將軍諸葛瞻於綿竹……艾至城北，後主興櫬自縛，詣軍壘門"
+        ],
+        [
+          "《三国志》卷28《邓艾传》",
+          "https://zh.wikisource.org/wiki/三國志/卷28#鄧艾"
+        ],
+        [
+          "绵竹市融媒体中心《追踪黄许镇的“绵竹故城遗址”》",
+          "https://www.mztoday.gov.cn/show/80018.html"
+        ],
+        [
+          "四川省《罗江历史文化名城保护规划（2020—2035）》",
+          "https://www.sc.gov.cn/10462/c108551/2022/1/29/4c4f7aae82c04e7b819fc42931f0102f/files/%E7%BD%97%E6%B1%9F%E5%8E%86%E5%8F%B2%E6%96%87%E5%8C%96%E5%90%8D%E5%9F%8E%E4%BF%9D%E6%8A%A4%E8%A7%84%E5%88%92-%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf#page=12"
+        ]
+      ],
+      "mapPlaces": [
+        {
+          "name": "古绵竹（德阳一带）",
+          "coordinates": [
+            104.4,
+            31.23
+          ],
+          "role": "交战",
+          "precision": "战区范围，具体地点有异说"
+        },
+        {
+          "name": "成都城北",
+          "coordinates": [
+            104.07,
+            30.69
+          ],
+          "role": "受降",
+          "precision": "古城北部近似"
+        }
+      ]
+    },
+    {
+      "id": "zhonghui-revolt",
+      "year": 264,
+      "title": "钟会在成都起兵",
+      "category": "政变",
+      "location": {
+        "name": "成都",
+        "coordinates": [
+          104.07,
+          30.66
+        ],
+        "precision": "古城区域近似",
+        "sourceUrl": "https://chgis.hudci.org/tgaz/placename/hvd_44394"
+      },
+      "places": [
+        "成都（城市级）"
+      ],
+      "date": "景元五年古历正月",
+      "facts": [
+        "魏灭蜀后，邓艾被征召拘押",
+        "钟会到成都，矫诏控制多名将领，企图起兵",
+        "魏军士兵反击，钟会与姜维在变乱中身亡"
+      ],
+      "caution": "此时蜀汉已亡，不能把这次兵变涂成蜀汉疆域恢复。",
+      "sources": [
+        [
+          "《三国志》卷28《钟会传》",
+          "https://zh.wikisource.org/wiki/三國志/卷28#鍾會",
+          "眾既格斬維，爭赴殺會。"
+        ],
+        [
+          "《三国志》卷33《后主传》",
+          "https://zh.wikisource.org/wiki/三國志/卷33",
+          "鍾會自涪至成都作亂。"
+        ]
+      ]
+    },
+    {
+      "id": "wu-return-wuchang",
+      "year": 265,
+      "title": "孙皓迁都武昌",
+      "category": "迁都",
+      "location": {
+        "name": "武昌（今鄂州）",
+        "coordinates": [
+          114.89,
+          30.39
+        ],
+        "precision": "古城区域近似点",
+        "sourceUrl": "https://zh.wikisource.org/wiki/三國志/卷48#孫皓"
+      },
+      "places": [
+        "建业",
+        "武昌"
+      ],
+      "mapPlaces": [
+        {
+          "name": "建业（今南京）",
+          "coordinates": [
+            118.8,
+            32.06
+          ],
+          "precision": "古城区域近似点",
+          "sourceUrl": "https://zh.wikisource.org/wiki/三國志/卷48#孫皓"
+        },
+        {
+          "name": "武昌（今鄂州）",
+          "coordinates": [
+            114.89,
+            30.39
+          ],
+          "precision": "古城区域近似点",
+          "sourceUrl": "https://zh.wikisource.org/wiki/三國志/卷48#孫皓"
+        }
+      ],
+      "date": "甘露元年古历九月",
+      "facts": [
+        "孙皓从步阐的上表建议，迁都武昌。",
+        "御史大夫丁固、右将军诸葛靓留守建业。",
+        "武昌即今湖北鄂州，建业即今江苏南京。"
+      ],
+      "caution": "不复原行程和路线；政权疆域不因迁都变化。",
+      "sources": [
+        [
+          "《三国志》卷48《孙皓传》",
+          "https://zh.wikisource.org/wiki/三國志/卷48#孫皓",
+          "九月，從西陵督步闡表，徙都武昌"
+        ]
+      ]
+    },
+    {
+      "id": "jin-founded",
+      "year": 266,
+      "title": "司马炎代魏建晋",
+      "category": "政权更迭",
+      "location": {
+        "name": "洛阳故城一带",
+        "coordinates": [
+          112.62,
+          34.72
+        ],
+        "precision": "故城范围近似",
+        "sourceUrl": "https://www.nopss.gov.cn/n1/2018/0704/c373410-30125781.html"
+      },
+      "places": [
+        "洛阳（魏晋都城，地点用城市级）"
+      ],
+      "date": "历史记载魏咸熙二年十二月、晋泰始元年十二月；教材用公元266年",
+      "facts": [
+        "曹魏末帝曹奂禅位，司马炎称帝建立西晋",
+        "洛阳仍为都",
+        "吴继续存在"
+      ],
+      "caution": "有按传统编年年首写265者，高中首页用统编教材266，保留古历说明。改朝换代不等于西晋此时灭吴。",
+      "sources": [
+        [
+          "《晋书》卷003《武帝纪》",
+          "https://zh.wikisource.org/wiki/晉書/卷003#泰始元年"
+        ],
+        [
+          "《资治通鉴》卷079",
+          "https://zh.wikisource.org/wiki/資治通鑑/卷079",
+          "十二月，壬戌，魏帝禪位於晉……丙寅，王卽皇帝位"
+        ],
+        [
+          "统编《中外历史纲要（上）》第5课，第29页",
+          "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets/aadd94cd-2d05-4716-aa25-dab70c9fc7a4.pkg/pdf.pdf"
+        ],
+        [
+          "钱国祥《汉魏洛阳故城居中宫城制度考》",
+          "https://www.nopss.gov.cn/n1/2018/0704/c373410-30125781.html"
+        ]
+      ]
+    },
+    {
+      "id": "wu-return-jianye",
+      "year": 266,
+      "title": "孙皓还都建业",
+      "category": "迁都",
+      "location": {
+        "name": "建业（今南京）",
+        "coordinates": [
+          118.8,
+          32.06
+        ],
+        "precision": "古城区域近似点",
+        "sourceUrl": "https://zh.wikisource.org/wiki/三國志/卷48#孫皓"
+      },
+      "places": [
+        "武昌",
+        "建业"
+      ],
+      "mapPlaces": [
+        {
+          "name": "武昌（今鄂州）",
+          "coordinates": [
+            114.89,
+            30.39
+          ],
+          "precision": "古城区域近似点",
+          "sourceUrl": "https://zh.wikisource.org/wiki/三國志/卷48#孫皓"
+        },
+        {
+          "name": "建业（今南京）",
+          "coordinates": [
+            118.8,
+            32.06
+          ],
+          "precision": "古城区域近似点",
+          "sourceUrl": "https://zh.wikisource.org/wiki/三國志/卷48#孫皓"
+        }
+      ],
+      "date": "宝鼎元年古历十二月（史书按宝鼎元年编次，本图沿用年号起年 266）",
+      "facts": [
+        "孙皓自武昌还都建业。",
+        "卫将军滕牧留镇武昌。",
+        "武昌即今湖北鄂州，建业即今江苏南京。"
+      ],
+      "caution": "勿说当时形势已经统一；图面迁都连线为示意。",
+      "sources": [
+        [
+          "《三国志》卷48《孙皓传》",
+          "https://zh.wikisource.org/wiki/三國志/卷48#孫皓",
+          "十二月，皓還都建業，衞將軍滕牧留鎮武昌"
+        ]
+      ]
+    },
+    {
+      "id": "wu-fall",
+      "year": 280,
+      "title": "西晋灭吴",
+      "category": "政权更迭",
+      "location": {
+        "name": "建业石头城遗址一带",
+        "coordinates": [
+          118.75,
+          32.05
+        ],
+        "precision": "遗址区域近似",
+        "sourceUrl": "https://www.nju.edu.cn/info/1056/336061.htm"
+      },
+      "places": [
+        "江陵、武昌（多路进军节点）",
+        "建业石头城附近（受降）"
+      ],
+      "date": "太康元年古历三月东吴投降；进军始于前一年",
+      "facts": [
+        "西晋多路伐吴",
+        "王濬舟师入建业石头",
+        "吴主孙皓出降，三国分立结束"
+      ],
+      "caution": "石头城可标遗址范围。王濬路线仅为多路之一。",
+      "sources": [
+        [
+          "《资治通鉴》卷081",
+          "https://zh.wikisource.org/wiki/資治通鑑/卷081",
+          "鼓噪入於石頭，呉主皓面縛輿櫬，詣軍門降"
+        ],
+        [
+          "《晋书》卷003《武帝纪》",
+          "https://zh.wikisource.org/wiki/晉書/卷003#太康元年"
+        ],
+        [
+          "南京大学石头城考古",
+          "https://www.nju.edu.cn/info/1056/336061.htm"
+        ]
+      ],
+      "mapPlaces": [
+        {
+          "name": "江陵",
+          "coordinates": [
+            112.24,
+            30.35
+          ],
+          "role": "多路进军节点",
+          "precision": "古城区域"
+        },
+        {
+          "name": "武昌",
+          "coordinates": [
+            114.89,
+            30.39
+          ],
+          "role": "多路进军节点",
+          "precision": "古城区域"
+        },
+        {
+          "name": "建业石头城",
+          "coordinates": [
+            118.75,
+            32.05
+          ],
+          "role": "受降",
+          "precision": "遗址区域近似"
+        }
+      ]
+    }
+  ]
+}

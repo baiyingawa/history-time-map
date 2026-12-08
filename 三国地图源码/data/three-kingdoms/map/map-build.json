@@ -1,0 +1,58 @@
+{
+  "bounds": [94, 18, 128, 43],
+  "minimumTransferArea": 0.02,
+  "inputs": {
+    "snapshots": "素材/疆域样本",
+    "naturalEarth": "素材/自然底图",
+    "land": "ne_50m_land.zip",
+    "rivers": "ne_50m_rivers_lake_centerlines.zip",
+    "coastlines": "ne_50m_coastline.zip"
+  },
+  "stages": [
+    {"from": 208, "to": 210, "label": "赤壁战后格局", "period": "donghan", "snapshot": "s_donghan_e0"},
+    {"from": 211, "to": 213, "label": "关中局势变化", "period": "donghan", "snapshot": "s_donghan_e1"},
+    {"from": 214, "to": 214, "label": "刘备取得益州", "period": "donghan", "snapshot": "s_donghan_e"},
+    {"from": 215, "to": 218, "label": "汉中与荆益格局", "period": "donghan", "snapshot": "s_donghan_e2"},
+    {"from": 219, "to": 219, "label": "汉中、荆州易手后", "period": "donghan", "snapshot": "s_donghan_f"},
+    {"from": 220, "to": 237, "label": "三国初期与辽东公孙氏", "period": "sanguo", "snapshot": "s_sanguo_a"},
+    {"from": 238, "to": 262, "label": "辽东平定后，魏蜀吴并立", "period": "sanguo", "snapshot": "s_sanguo"},
+    {"from": 263, "to": 264, "label": "魏灭蜀后", "period": "sanguo", "snapshot": "s_sanguo_b"},
+    {"from": 265, "to": 279, "label": "晋吴对峙阶段", "period": "sanguo", "snapshot": "s_sanguo_c"},
+    {"from": 280, "to": 280, "label": "西晋灭吴后", "period": "xijin", "snapshot": "s_xijin_a"}
+  ],
+  "polities": {
+    "曹操": "wei",
+    "魏": "wei",
+    "刘备": "shu",
+    "蜀汉": "shu",
+    "孙权": "wu",
+    "吴": "wu",
+    "晋": "jin",
+    "公孙氏": "liaodong",
+    "燕": "liaodong",
+    "马腾 · 韩遂": "guanlong",
+    "张鲁": "hanzhong",
+    "刘璋": "yizhou",
+    "士燮": "jiaozhou",
+    "南匈奴": "xiongnu"
+  },
+  "credits": {
+    "projection": "WGS 84 longitude/latitude",
+    "territories": {
+      "name": "江山时序 Jiangshan Atlas",
+      "url": "https://github.com/DeanChensj/jiangshan-map",
+      "revision": "e394f8d94c138d6447bb5ca2c965f0d4eaca7ed3",
+      "license": "GPL-3.0",
+      "licenseFile": "素材/疆域样本/LICENSE",
+      "upstream": "https://github.com/aourednik/historical-basemaps",
+      "note": "历史疆域为示意性复原。采用上游按年分期，政权变更的历史日期单独标注。仅纳入核心政权面，未采用有独立许可的郡州府数据。",
+      "processing": "筛选核心政权、修复无效几何、裁切到视窗并以经纬度输出。"
+    },
+    "basemap": {
+      "name": "Natural Earth 1:50m",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "license": "Public domain",
+      "note": "现代自然地理参考"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+__pycache__/
+*.py[cod]
+/.venv/
+/发布/
+
+# Earlier single-file site exports
+/世界历史时间地图.html
+/三国时间地图.html
+
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+
+.env
+.env.*
+!.env.example
+sever.md
+credentials.json
+*.pem
+*.key

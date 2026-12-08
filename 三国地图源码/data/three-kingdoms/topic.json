@@ -1,0 +1,163 @@
+{
+  "name": "三国",
+  "minYear": 208,
+  "maxYear": 280,
+  "defaultYear": 229,
+  "ticks": [
+    208,
+    220,
+    229,
+    238,
+    249,
+    263,
+    266,
+    280
+  ],
+  "milestones": [
+    "red-cliffs",
+    "wei-founded",
+    "shu-founded",
+    "wu-founded",
+    "shu-fall",
+    "jin-founded",
+    "wu-fall"
+  ],
+  "periods": [
+    {
+      "from": 208,
+      "name": "东汉末年"
+    },
+    {
+      "from": 220,
+      "name": "三国形成"
+    },
+    {
+      "from": 229,
+      "name": "三国并立"
+    },
+    {
+      "from": 263,
+      "name": "魏吴对峙"
+    },
+    {
+      "from": 266,
+      "name": "晋吴对峙"
+    },
+    {
+      "from": 280,
+      "name": "西晋统一"
+    }
+  ],
+  "snapshotOverrides": {
+    "265": 264
+  },
+  "transitionYears": {
+    "265": 266
+  },
+  "defaultEventsByYear": {
+    "229": "wu-capital-move"
+  },
+  "aliases": {
+    "places": {
+      "建邺": "建业",
+      "南京": "建业",
+      "鄂州": "武昌",
+      "绵竹": "古绵竹",
+      "临颍": "繁阳",
+      "辽阳": "襄平"
+    },
+    "events": {
+      "赤壁大战": "red-cliffs",
+      "火烧赤壁": "red-cliffs",
+      "三分天下": "three-kingdoms-snapshot",
+      "蜀汉灭亡": "shu-fall",
+      "晋灭吴": "wu-fall",
+      "三家归晋": "wu-fall",
+      "高平陵政变": "gaopingling"
+    }
+  },
+  "effects": {
+    "tong-pass": {
+      "preset": "war",
+      "fromPolity": "guanlong",
+      "toPolity": "wei"
+    },
+    "take-yi": {
+      "preset": "defect",
+      "fromPolity": "yizhou",
+      "toPolity": "shu"
+    },
+    "cao-take-hanzhong": {
+      "preset": "war",
+      "fromPolity": "hanzhong",
+      "toPolity": "wei"
+    },
+    "liu-take-hanzhong": {
+      "preset": "war",
+      "fromPolity": "wei",
+      "toPolity": "shu"
+    },
+    "jingzhou-taken": {
+      "preset": "defect",
+      "fromPolity": "shu",
+      "toPolity": "wu"
+    },
+    "liaodong": {
+      "preset": "defect",
+      "fromPolity": "liaodong",
+      "toPolity": "wei"
+    },
+    "shu-fall": {
+      "preset": "war",
+      "fromPolity": "shu",
+      "toPolity": "wei"
+    },
+    "jin-founded": {
+      "preset": "defect",
+      "fromPolity": "wei",
+      "toPolity": "jin"
+    },
+    "wu-fall": {
+      "preset": "defect",
+      "fromPolity": "wu",
+      "toPolity": "jin"
+    },
+    "red-cliffs": {
+      "preset": "battle"
+    },
+    "wei-founded": {
+      "preset": "independence"
+    },
+    "shu-founded": {
+      "preset": "independence"
+    },
+    "yiling": {
+      "preset": "battle"
+    },
+    "wu-founded": {
+      "preset": "independence"
+    },
+    "wu-capital-move": {
+      "preset": "capital"
+    },
+    "wu-return-wuchang": {
+      "preset": "capital"
+    },
+    "wu-return-jianye": {
+      "preset": "capital"
+    },
+    "wuzhang": {
+      "preset": "contest"
+    },
+    "gaopingling": {
+      "preset": "succession"
+    },
+    "zhonghui-revolt": {
+      "preset": "uprising"
+    }
+  },
+  "notes": {
+    "snapshots": "阶段内的年份共用疆域轮廓。时间轴按教材将晋代魏标在 266 年，源图从 265 年起标记晋吴对峙。265 年在此处沿用前一期疆域。",
+    "geography": "变化区按相邻阶段的政权面相交计算。地点按史料或古城范围近似标注，画面动效用于示意。"
+  }
+}
