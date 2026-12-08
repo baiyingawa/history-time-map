@@ -654,7 +654,7 @@ function mountAtlas({ topic, geography, events, map, model, licenseUrl }) {
   timelineTrack.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0 || timelinePointer !== null) return;
     event.preventDefault();
-    timelinePointer = event.pointerId;
+    timelinePointer = { id: event.pointerId, startYear: year };
     timelineTrack.setPointerCapture(event.pointerId);
     slider.focus({ preventScroll: true });
     timelineTrack.classList.add('is-scrubbing');
@@ -663,15 +663,18 @@ function mountAtlas({ topic, geography, events, map, model, licenseUrl }) {
   });
 
   timelineTrack.addEventListener('pointermove', event => {
-    if (timelinePointer === event.pointerId) scrubTimeline(event);
+    if (timelinePointer?.id === event.pointerId) scrubTimeline(event);
   });
 
   function endTimelineScrub(event) {
-    if (timelinePointer !== event.pointerId) return;
-    if (event.type === 'pointerup') scrubTimeline(event);
+    if (timelinePointer?.id !== event.pointerId) return;
+    const { startYear } = timelinePointer;
+    const committed = event.type === 'pointerup';
+    if (committed) scrubTimeline(event);
     timelinePointer = null;
     timelineTrack.classList.remove('is-scrubbing', 'is-snapped');
     updateTimelineLabels();
+    if (committed && year !== startYear) startChangePlayback(1);
   }
 
   timelineTrack.addEventListener('pointerup', endTimelineScrub);
@@ -719,7 +722,7 @@ function mountAtlas({ topic, geography, events, map, model, licenseUrl }) {
   function updateChangeControl() {
     const plan = planForYear();
     changeButton.disabled = !plan;
-    changeButton.setAttribute('aria-pressed', String(Boolean(animation && animation.phase !== 'complete')));
+    changeButton.setAttribute('aria-pressed', String(animation?.passes === 2 && animation.phase !== 'complete'));
     byId('change-hint').textContent = plan
       ? (plan.changes.length ? `${plan.event.title} · 疆域易手对照` : `${plan.event.title} · 事件示意`)
       : '本年暂无收录的变化对照';
@@ -756,6 +759,7 @@ function mountAtlas({ topic, geography, events, map, model, licenseUrl }) {
   function goToYear(value, event = null) {
     if (!Number.isFinite(value)) return;
     stopAnimation();
+    const previousYear = year;
     const boundedYear = Math.max(minimum, Math.min(maximum, Math.trunc(value)));
     year = skipEmptyToggle.checked ? nearestRecordedYear(boundedYear) : boundedYear;
     selected = event;
@@ -763,6 +767,7 @@ function mountAtlas({ topic, geography, events, map, model, licenseUrl }) {
     reading = Boolean(event);
     paintYear();
     byId('announcer').textContent = `${year} 年，${yearEvents.length} 条记录${event ? `。${event.title}` : ''}`;
+    if (timelinePointer === null && year !== previousYear) startChangePlayback(1);
   }
 
   function selectEvent(event, button) {
@@ -800,7 +805,7 @@ function mountAtlas({ topic, geography, events, map, model, licenseUrl }) {
   }
 
   function updateChangeStatus() {
-    const { plan, phase, pass } = animation;
+    const { plan, phase, pass, passes } = animation;
     const status = byId('change-status');
     const legend = byId('change-legend');
     const before = stageFor(year - 1);
@@ -815,7 +820,7 @@ function mountAtlas({ topic, geography, events, map, model, licenseUrl }) {
     }
     if (!plan.changes.length) legend.append(make('b', plan.event.title));
     const note = plan.changes.length ? (phase === 'complete' || phase === 'pause' ? '易手后' : '易手前后') : (plan.preset === 'capital' ? '迁都连线示意' : '地点示意');
-    byId('change-phase').textContent = phase === 'complete' ? `${note} · ${year} 年` : `${note} · 第 ${pass} 遍／共 2 遍`;
+    byId('change-phase').textContent = phase === 'complete' ? `${note} · ${year} 年` : `${note} · 第 ${pass} 遍／共 ${passes} 遍`;
     status.hidden = false;
   }
 
@@ -824,14 +829,14 @@ function mountAtlas({ topic, geography, events, map, model, licenseUrl }) {
 
   function advanceAnimation(now) {
     if (!animation) return;
-    const elapsed = now - animation.start;
-    const secondStart = playDuration + repeatDelay;
-    const second = elapsed >= secondStart;
-    const finished = elapsed >= secondStart + playDuration;
-    const phase = finished ? 'complete' : (elapsed >= playDuration && !second ? 'pause' : 'playing');
-    const pass = second ? 2 : 1;
+    const elapsed = Math.max(0, now - animation.start);
+    const cycle = playDuration + repeatDelay;
+    const pass = Math.min(animation.passes, Math.floor(elapsed / cycle) + 1);
+    const elapsedInPass = elapsed - (pass - 1) * cycle;
+    const finished = pass === animation.passes && elapsedInPass >= playDuration;
+    const phase = finished ? 'complete' : (elapsedInPass >= playDuration ? 'pause' : 'playing');
     const phaseChanged = phase !== animation.phase || pass !== animation.pass;
-    const progress = phase === 'playing' ? Math.max(0, Math.min(1, (elapsed - (second ? secondStart : 0)) / playDuration)) : 1;
+    const progress = phase === 'playing' ? elapsedInPass / playDuration : 1;
     const tween = Math.max(0, Math.min(1, (progress - 0.24) / 0.52));
     Object.assign(animation, { phase, pass, progress, fill: tween * tween * (3 - 2 * tween) });
     if (phaseChanged) {
@@ -843,24 +848,27 @@ function mountAtlas({ topic, geography, events, map, model, licenseUrl }) {
     else animationFrame = 0;
   }
 
-  function playChange() {
-    if (animation && animation.phase !== 'complete') {
-      stopAnimation();
-      return;
-    }
+  function startChangePlayback(passes) {
     const plan = planForYear();
     if (!plan) return;
-    stopAnimation();
-    if (matchMedia('(max-width: 680px)').matches) window.scrollTo({ top: 0, behavior: 'instant' });
+    const start = performance.now();
     if (reducedMotion.matches) {
-      animation = { plan, start: performance.now(), phase: 'complete', pass: 2, progress: 1, fill: 1 };
+      animation = { plan, start, passes, phase: 'complete', pass: passes, progress: 1, fill: 1 };
     } else {
-      animation = { plan, start: performance.now(), phase: 'playing', pass: 1, progress: 0, fill: 0 };
+      animation = { plan, start, passes, phase: 'playing', pass: 1, progress: 0, fill: 0 };
       animationFrame = requestAnimationFrame(advanceAnimation);
     }
     updateChangeStatus();
     updateChangeControl();
     scheduleDraw();
+  }
+
+  function playChange() {
+    const playingManually = animation?.passes === 2 && animation.phase !== 'complete';
+    stopAnimation();
+    if (playingManually) return;
+    if (matchMedia('(max-width: 680px)').matches) window.scrollTo({ top: 0, behavior: 'instant' });
+    startChangePlayback(2);
   }
 
   function clampView() {
